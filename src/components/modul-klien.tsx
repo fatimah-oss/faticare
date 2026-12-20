@@ -191,7 +191,7 @@ const LATIHAN = [
   {
     judul: "Memutar bahu",
     desc: "Mengurangi tegang, melancarkan darah.",
-    img: "/img/web/modul3-ilustrasi-memutar-bahu-pmr.svg",
+    img: "/img/web/modul3-bahu.png",
     langkah: [
       "Duduk santai.",
       "Putar bahu ke depan 5–10 kali.",
@@ -201,7 +201,7 @@ const LATIHAN = [
   {
     judul: "Mengangkat tangan",
     desc: "Melemaskan lengan, napas lebih lega.",
-    img: "/img/web/modul3-ilustrasi-mengangkat-tangan.svg",
+    img: "/img/web/modul3-tangan.png",
     langkah: [
       "Duduk tegak, kaki menapak.",
       "Angkat tangan sambil tarik napas.",
@@ -211,7 +211,7 @@ const LATIHAN = [
   {
     judul: "Menekuk kaki santai",
     desc: "Melenturkan lutut, melancarkan darah di kaki.",
-    img: "/img/web/modul3-ilustrasi-menekuk-kaki.svg",
+    img: "/img/web/modul3-kaki.png",
     langkah: [
       "Duduk di kursi, kaki menapak.",
       "Luruskan satu kaki, tahan 3 detik, tekuk lagi.",
@@ -290,7 +290,7 @@ export function LatihanModul3({ navBawah, sidebar }: { navBawah: ReactNode; side
           </div>
 
           <div className="flex h-60 items-center justify-center rounded-[20px] bg-teal-soft">
-            <img src={d.img} alt={alt} width={228} height={216} className="h-auto w-[300px] max-w-full" />
+            <img src={d.img} alt={alt} width={228} height={216} className="h-full w-auto max-w-full object-contain p-2 mix-blend-multiply" />
           </div>
 
           <div className="flex flex-col gap-1">
@@ -315,9 +315,10 @@ export function LatihanModul3({ navBawah, sidebar }: { navBawah: ReactNode; side
             </p>
           </div>
 
-          <div className="flex items-start gap-2.5 rounded-2xl bg-red-soft px-3.5 py-3">
-            <img src="/img/icon-alert-merah.svg" alt="" width={20} height={20} className="shrink-0" />
+          <div className="flex items-center gap-2.5 rounded-2xl bg-red-soft py-2 pr-2 pl-3.5">
+            <img src="/img/icon-alert-merah.svg" alt="" width={20} height={20} className="shrink-0 self-start pt-1" />
             <p className="flex-1 text-sm leading-normal">Berhenti dan istirahat jika pusing, sesak napas, nyeri, atau mual.</p>
+            <img src="/img/web/modul3-istirahat.png" alt="" width={72} height={72} className="size-[72px] shrink-0 mix-blend-multiply" />
           </div>
         </section>
 
@@ -359,7 +360,7 @@ export function LatihanModul3({ navBawah, sidebar }: { navBawah: ReactNode; side
 
           <div className="relative flex min-h-0 flex-1 items-stretch gap-5 xl:gap-6">
             <div className="flex min-h-0 min-w-0 flex-1 items-center justify-center rounded-3xl bg-teal-soft p-[clamp(12px,2.4vh,24px)]">
-              <img src={d.img} alt={alt} width={380} height={360} className="h-full w-full max-w-[560px] object-contain" />
+              <img src={d.img} alt={alt} width={380} height={360} className="h-full w-full max-w-[560px] object-contain mix-blend-multiply" />
             </div>
 
             <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-[clamp(8px,1.6vh,18px)] overflow-y-auto pr-1">
@@ -385,11 +386,12 @@ export function LatihanModul3({ navBawah, sidebar }: { navBawah: ReactNode; side
                 </p>
               </div>
 
-              <div className="flex items-start gap-3 rounded-[18px] bg-red-soft px-[18px] py-[clamp(8px,1.4vh,16px)]">
+              <div className="flex items-center gap-3 rounded-[18px] bg-red-soft py-2 pr-3 pl-[18px]">
                 <img src="/img/web/modul3-icon-alert.svg" alt="" width={22} height={22} className="shrink-0" />
                 <p className="min-w-0 flex-1 text-[clamp(13px,1.6vh,15px)] leading-normal">
                   Berhenti dan istirahat jika pusing, sesak napas, nyeri, atau mual.
                 </p>
+                <img src="/img/web/modul3-istirahat.png" alt="" width={88} height={88} className="size-[clamp(64px,9vh,88px)] shrink-0 mix-blend-multiply" />
               </div>
             </div>
           </div>
