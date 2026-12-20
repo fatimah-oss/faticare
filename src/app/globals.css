@@ -4,6 +4,10 @@
 @theme {
   --font-sans: var(--font-jakarta), system-ui, sans-serif;
 
+  /* Batas pergantian desain HP → desain Website. Jendela Chrome desktop yang diperkecil
+     tetap memakai desain Website; di bawah 640px (ponsel) memakai desain HP. */
+  --breakpoint-lg: 40rem;
+
   /* merek/* */
   --color-teal: #03aed2;
   --color-lavender: #f8de22; /* nama di Figma "lavender", warnanya kuning */
@@ -59,8 +63,8 @@
 }
 
 /* Dua tata letak per halaman:
-   - < 1024px  : desain HP (.hp-frame, diberi kelas lg:hidden)
-   - >= 1024px : desain Website (Desktop) dari Figma (.web-frame, diberi kelas hidden lg:flex) */
+   - < 640px   : desain HP (.hp-frame, diberi kelas lg:hidden)
+   - >= 640px  : desain Website (Desktop) dari Figma (.web-frame, diberi kelas hidden lg:flex) */
 .web-frame {
   min-height: 100dvh;
 }
@@ -72,7 +76,7 @@
 
 /* Skala desain Website: desain Figma dibuat untuk lebar 1440px. Di layar yang lebih sempit,
    seluruh tampilan diperkecil sebanding (paling kecil 80%). --skala diatur oleh <SkalaWeb />. */
-@media (min-width: 1024px) {
+@media (min-width: 640px) {
   .web-skala {
     zoom: var(--skala, 1);
   }

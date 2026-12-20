@@ -9,8 +9,9 @@ const AUTH_PASIEN = ["/", "/masuk", "/daftar"];
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
 
-  // Supabase belum diatur (.env.local kosong): halaman tetap bisa dibuka (mode contoh / prototipe).
-  if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
+  // Mode contoh (FATICARE_DEMO=1, hanya npm run dev) atau Supabase belum diatur: semua halaman bisa dibuka.
+  const demo = process.env.NODE_ENV === "development" && process.env.FATICARE_DEMO === "1";
+  if (demo || !process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY) {
     return response;
   }
 

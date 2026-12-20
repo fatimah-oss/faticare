@@ -101,12 +101,12 @@ export function FormBiodataWeb({ biodata, namaAkun }: Props) {
 }
 
 /**
- * Seperti biodata.html: di layar lebar (>= 1024px) Biodata tampil sebagai dialog di atas Dashboard,
+ * Seperti biodata.html: di layar lebar (>= 640px) Biodata tampil sebagai dialog di atas Dashboard,
  * jadi halaman ini langsung dialihkan ke /dashboard#biodata (dialog terbuka otomatis di sana).
  */
 export function AlihkanLayarLebar() {
   useEffect(() => {
-    if (matchMedia("(min-width: 1024px)").matches) location.replace("/dashboard#biodata");
+    if (matchMedia("(min-width: 640px)").matches) location.replace("/dashboard#biodata");
   }, []);
   return null;
 }

@@ -324,7 +324,7 @@ export function LatihanModul3({ navBawah, sidebar }: { navBawah: ReactNode; side
         {navBawah}
       </main>
 
-      {/* Web-06 Modul 3 - Latihan fisik ringan (Website · Desktop, >= 1024px) */}
+      {/* Web-06 Modul 3 - Latihan fisik ringan (Website · Desktop, >= 640px) */}
       <div className="web-frame hidden h-dvh items-stretch overflow-hidden bg-latar lg:flex">
         {sidebar}
 

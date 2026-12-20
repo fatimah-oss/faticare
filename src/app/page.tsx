@@ -52,7 +52,7 @@ export default function SelamatDatang() {
         </section>
       </main>
 
-      {/* Web-00 Selamat Datang (Website · Desktop, >= 1024px) */}
+      {/* Web-00 Selamat Datang (Website · Desktop, >= 640px) */}
       <div className="web-frame hidden h-dvh items-stretch overflow-hidden bg-latar lg:flex">
         <section className="flex w-[46%] shrink-0 flex-col justify-between gap-[clamp(16px,4vh,40px)] overflow-hidden bg-teal-soft px-12 py-[clamp(24px,6vh,64px)] xl:w-[620px] xl:px-16">
           <div className="flex min-h-0 flex-1 items-center justify-start">

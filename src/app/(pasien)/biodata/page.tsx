@@ -59,7 +59,7 @@ async function Biodata() {
         <FormBiodataHp biodata={biodata} namaAkun={profil.nama} />
       </main>
 
-      {/* Web-11 Biodata Pasien (>= 1024px): modal. Biasanya langsung dialihkan ke dialog di Dashboard. */}
+      {/* Web-11 Biodata Pasien (>= 640px): modal. Biasanya langsung dialihkan ke dialog di Dashboard. */}
       <div className="web-frame web-skala relative hidden items-start justify-center bg-latar lg:flex">
         {/* Overlay: klik untuk menutup */}
         <Link href="/dashboard" aria-label="Tutup" className="fixed inset-0 bg-ink/60" />

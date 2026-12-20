@@ -11,12 +11,12 @@ import type { Biodata } from "@/lib/pasien";
 
 /*
  * Dialog Biodata desktop (dari faticare2/assets/js/biodata-dialog.js).
- * Di layar >= 1024px tautan "Lengkapi/Ubah biodata" membuka dialog di halaman yang sedang aktif,
+ * Di layar >= 640px tautan "Lengkapi/Ubah biodata" membuka dialog di halaman yang sedang aktif,
  * tanpa pindah halaman. Di layar HP (atau Ctrl/Shift/Cmd+klik) tautan tetap membuka /biodata.
  * `bukaDariHash`: buka otomatis bila alamat berakhiran #biodata (dipakai /biodata di layar lebar).
  */
 
-const LEBAR = "(min-width: 1024px)";
+const LEBAR = "(min-width: 640px)";
 
 type Props = {
   biodata: Biodata | null;

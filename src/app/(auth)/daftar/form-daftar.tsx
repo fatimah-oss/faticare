@@ -121,7 +121,7 @@ export function FormDaftar() {
         </form>
       </main>
 
-      {/* Web-02 Daftar (Website · Desktop, >= 1024px) */}
+      {/* Web-02 Daftar (Website · Desktop, >= 640px) */}
       <div className="web-frame hidden h-dvh items-stretch overflow-hidden bg-latar lg:flex">
         <section className="relative flex w-[46%] shrink-0 flex-col justify-between gap-[clamp(12px,3vh,32px)] overflow-hidden bg-red px-12 py-[clamp(24px,6.7vh,64px)] text-white xl:w-[620px] xl:px-16">
           <img src="/img/web/daftar-dekor-kuning.svg" alt="" width={260} height={260} className="pointer-events-none absolute -top-[110px] -right-[110px] size-[clamp(160px,27vh,260px)]" />
