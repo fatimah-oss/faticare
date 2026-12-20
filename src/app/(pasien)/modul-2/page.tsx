@@ -20,10 +20,10 @@ export default function Modul2Page() {
 
 /* 4P menghemat energi; tiap butir diberi gambar agar mudah diingat. */
 const HEMAT = [
-  ["Rencanakan (Planning)", "Kerjakan yang berat saat energi masih cukup.", "/img/ilustrasi-checklist.svg"],
-  ["Atur tempo (Pacing)", "Bagi pekerjaan jadi beberapa bagian, lakukan perlahan.", "/img/web/icon-clock.svg"],
-  ["Prioritaskan (Prioritizing)", "Dahulukan yang penting, minta bantuan untuk yang berat.", "/img/web/icon-star.svg"],
-  ["Atur posisi (Positioning)", "Duduk saat mandi atau memasak. Hindari membungkuk lama.", "/img/web/modul3-ilustrasi-memutar-bahu.svg"],
+  ["Rencanakan (Planning)", "Kerjakan yang berat saat energi masih cukup.", "/img/web/modul2-planning.png"],
+  ["Atur tempo (Pacing)", "Bagi pekerjaan jadi beberapa bagian, lakukan perlahan.", "/img/web/modul2-pacing.png"],
+  ["Prioritaskan (Prioritizing)", "Dahulukan yang penting, minta bantuan untuk yang berat.", "/img/web/modul2-prioritizing.png"],
+  ["Atur posisi (Positioning)", "Duduk saat mandi atau memasak. Hindari membungkuk lama.", "/img/web/modul2-positioning.png"],
 ] as const;
 
 /** Gambar baterai energi: 2 dari 4 sel terisi. */
@@ -40,10 +40,11 @@ function Baterai({ web = false }: { web?: boolean }) {
   );
 }
 
+/* Ilustrasi berlatar putih; dilebur (multiply) agar menyatu dengan warna kartu. */
 function GambarHemat({ src, web = false }: { src: string; web?: boolean }) {
   return (
-    <span className={`flex shrink-0 items-center justify-center rounded-2xl bg-white ${web ? "size-16" : "size-14"}`}>
-      <img src={src} alt="" width={48} height={48} className={`object-contain ${web ? "size-12" : "size-10"}`} />
+    <span className={`shrink-0 overflow-hidden rounded-2xl bg-white ${web ? "size-28" : "size-20"}`}>
+      <img src={src} alt="" width={112} height={112} className="size-full object-contain" />
     </span>
   );
 }
