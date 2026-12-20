@@ -6,7 +6,7 @@ import { NavBawah, SidebarWeb } from "@/components/navigasi";
 export function ModulTerkunci({ n, judul }: { n: number; judul: string }) {
   const pesan = `Modul ini terbuka di minggu ke-${n}`;
   const isi =
-    "Modul dibuka bertahap selama 3 minggu intervensi: Minggu 1 Modul 1, Minggu 2 Modul 2, Minggu 3 Modul 3. Sambil menunggu, Anda bisa mengulang materi yang sudah terbuka.";
+    "Sambil menunggu, ulangi materi yang sudah terbuka.";
   return (
     <>
       <main className="hp-frame flex flex-col bg-latar lg:hidden">

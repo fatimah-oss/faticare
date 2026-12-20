@@ -24,7 +24,7 @@ export default function SelamatDatang() {
           <div className="h-[18px]" />
           <h1 className="text-[26px] font-extrabold">Selamat Datang!</h1>
           <p className="text-[15px] leading-[1.55] text-ink-2">
-            Masuk atau daftar untuk mulai mengelola rasa lelah dan menjaga energi Anda bersama FatiCare.
+            Kelola rasa lelah, jaga energi Anda.
           </p>
         </section>
 
@@ -45,7 +45,7 @@ export default function SelamatDatang() {
           </Link>
           <div className="flex-1" />
           <p className="text-center text-xs leading-normal text-ink-2">
-            Dengan masuk atau daftar, Anda menyetujui{" "}
+            Dengan melanjutkan, Anda menyetujui{" "}
             <a href="#" className="font-bold text-teal-dark">Syarat Penggunaan</a> dan{" "}
             <a href="#" className="font-bold text-teal-dark">Kebijakan Privasi</a> FatiCare.
           </p>
@@ -68,9 +68,6 @@ export default function SelamatDatang() {
             <p className="max-w-[460px] text-[clamp(24px,4.6vh,44px)] leading-[1.15] font-extrabold tracking-[-0.44px]">
               Kenali tubuh Anda. Kelola energi Anda.
             </p>
-            <p className="max-w-[460px] text-[clamp(14px,2vh,19px)] leading-[1.55] text-ink-2">
-              Pendamping digital untuk memahami dan mengelola rasa lelah selama kemoterapi.
-            </p>
           </div>
         </section>
 
@@ -89,7 +86,7 @@ export default function SelamatDatang() {
             <div className="h-[clamp(0px,1.6vh,16px)]" />
             <h1 className="text-[clamp(22px,4vh,34px)] font-extrabold">Selamat Datang!</h1>
             <p className="text-[clamp(14px,2.1vh,17px)] leading-[1.55] text-ink-2">
-              Masuk atau daftar untuk mulai mengelola rasa lelah dan menjaga energi Anda bersama FatiCare.
+              Kelola rasa lelah, jaga energi Anda.
             </p>
             <div className="h-[clamp(0px,1.2vh,12px)]" />
             <Link
@@ -105,7 +102,7 @@ export default function SelamatDatang() {
               Daftar
             </Link>
             <p className="text-[13px] text-ink-2">
-              Dengan masuk atau daftar, Anda menyetujui{" "}
+              Dengan melanjutkan, Anda menyetujui{" "}
               <a href="#" className="font-bold text-teal-dark hover:underline">Syarat Penggunaan</a> dan{" "}
               <a href="#" className="font-bold text-teal-dark hover:underline">Kebijakan Privasi</a> FatiCare.
             </p>

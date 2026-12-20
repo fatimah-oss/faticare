@@ -102,7 +102,7 @@ export function KartuTenang({ web = false, kecilPadding = false }: { web?: boole
       <div className="flex flex-col gap-1 rounded-[18px] bg-lavender-soft p-4">
         <p className="text-[15px] font-extrabold">Tidak perlu terburu-buru</p>
         <p className="text-[13px] leading-[1.5]">
-          Kuis ini tanpa batas waktu. Anda bisa berhenti dan melanjutkan kapan saja.
+          Tanpa batas waktu.
         </p>
       </div>
     );
@@ -112,7 +112,7 @@ export function KartuTenang({ web = false, kecilPadding = false }: { web?: boole
     >
       <p className="text-lg font-extrabold xl:text-xl">Tidak perlu terburu-buru</p>
       <p className="text-[15px] leading-[1.5]">
-        Kuis ini tanpa batas waktu. Anda bisa berhenti dan melanjutkan kapan saja.
+        Tanpa batas waktu.
       </p>
     </div>
   );

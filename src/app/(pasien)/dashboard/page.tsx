@@ -12,7 +12,7 @@ import { sapaan } from "@/lib/program";
 export const metadata: Metadata = { title: "Beranda" };
 
 const PESAN =
-  "“Kamu hebat, kamu berharga, dan setiap langkah kecilmu berarti! Yuk, semangat belajar mengelola fatigue dan ciptakan hari yang lebih baik bersama FatiCare!”";
+  "“Kamu hebat, dan setiap langkah kecilmu berarti!”";
 
 /* HP-03 / Web-03 Dashboard (dari faticare2/dashboard.html), diisi data pasien dari Supabase. */
 export default function DashboardPage() {
@@ -40,9 +40,7 @@ async function ambil() {
     notif: !kini.ada
       ? {
           judul: `Kuis Minggu ${kini.n} sudah dibuka`,
-          isi:
-            "Kerjakan sebelum akhir minggu ini." +
-            (sebelum?.ada ? ` Nilai Kuis ${sebelum.n} tetap tersimpan di riwayat.` : ""),
+          isi: "Kerjakan sebelum akhir minggu ini.",
           href: kini.href,
         }
       : null,
@@ -102,7 +100,6 @@ function TampilanHp({ d }: { d: Data }) {
             </div>
             <p className="text-lg font-extrabold tracking-[-0.18px]">{d.nama}</p>
             <p className="text-[13px] text-ink-2">{d.ringkas}</p>
-            <p className="text-sm font-medium text-ink-2">Progres harian Anda</p>
             <Link href="/biodata" className="flex items-center gap-0.5 text-sm font-bold text-red hover:underline">
               Lengkapi biodata
               <img src="/img/icon-chev-kanan-merah.svg" alt="" width={16} height={16} />
@@ -134,12 +131,7 @@ function TampilanHp({ d }: { d: Data }) {
         <div className="relative flex flex-col gap-2.5 overflow-hidden rounded-[26px] bg-teal px-5 py-[22px]">
           <img src="/img/ilustrasi-sapaan.svg" alt="" width={170} height={190} className="absolute top-[52px] left-[218px]" />
           <h1 className="relative text-[22px] font-extrabold tracking-[-0.22px] text-white">{d.salam}</h1>
-          <p className="relative w-[220px] text-sm leading-[1.55] font-medium text-white">
-            Pendamping digital Anda untuk memahami dan mengelola kelelahan. Mari atur energi Anda dengan bijak hari ini.
-          </p>
-          <p className="relative w-[220px] text-sm leading-[1.45] font-bold text-white">
-            Kenali tubuh Anda. Kelola energi Anda. Tingkatkan kualitas hidup Anda.
-          </p>
+          <p className="relative w-[200px] text-sm leading-[1.45] font-bold text-white">Kenali tubuh, kelola energi.</p>
           <div className="size-1" />
           <Link
             href="/belajar"
@@ -271,12 +263,7 @@ function TampilanWeb({ d }: { d: Data }) {
           />
           <div className="relative flex min-w-0 flex-1 flex-col gap-2.5">
             <h1 className="text-[28px] font-extrabold tracking-[-0.34px] text-white xl:text-[34px]">{d.salam}</h1>
-            <p className="text-[17px] leading-[1.55] text-white">
-              Pendamping digital Anda untuk memahami dan mengelola kelelahan. Mari atur energi Anda dengan bijak hari ini.
-            </p>
-            <p className="text-base leading-normal font-bold text-white">
-              Kenali tubuh Anda. Kelola energi Anda. Tingkatkan kualitas hidup Anda.
-            </p>
+            <p className="text-lg leading-normal font-bold text-white">Kenali tubuh, kelola energi.</p>
             <div className="flex gap-3 pt-2.5">
               <Link href="/belajar" className="flex h-14 items-center justify-center rounded-2xl bg-lavender px-7 text-lg font-bold text-ink transition hover:brightness-95">
                 Mulai belajar
@@ -347,7 +334,6 @@ function TampilanWeb({ d }: { d: Data }) {
               <p className="text-lg font-extrabold">{d.nama}</p>
               <p className="text-[13px] text-ink-2">{d.ringkas}</p>
               <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
-                <span className="rounded-full bg-teal-soft px-2 py-[3px] text-xs font-bold text-teal-dark">Progres harian Anda</span>
                 {/* Di layar lebar membuka dialog Biodata (juga otomatis saat alamat berakhiran #biodata). */}
                 <TautanBiodata bukaDariHash className="flex items-center gap-1.5 text-sm font-bold text-red hover:underline">
                   <img src="/img/web/icon-edit-merah.svg" alt="" width={16} height={16} />
@@ -419,9 +405,6 @@ function KuisMingguan({ d, ukuran }: { d: Data; ukuran: "hp" | "web" }) {
   return (
     <div className={`flex flex-col gap-3 rounded-[22px] border border-line bg-white ${web ? "p-[18px]" : "p-4"}`}>
       <h2 className="text-lg font-extrabold">Kuis mingguan</h2>
-      <p className="text-xs leading-[1.4] text-ink-2">
-        Kuis dibuka satu per minggu selama 3 minggu intervensi. Nilai tiap minggu disimpan sebagai riwayat.
-      </p>
       {d.kuis.map((k) => {
         const kiri = (
           <span className="flex flex-col gap-0.5">

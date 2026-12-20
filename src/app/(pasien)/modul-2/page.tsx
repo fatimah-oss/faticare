@@ -18,33 +18,51 @@ export default function Modul2Page() {
   );
 }
 
+/* 4P menghemat energi; tiap butir diberi gambar agar mudah diingat. */
 const HEMAT = [
-  ["Rencanakan (Planning)", "Susun jadwal kegiatan hari ini sesuai kemampuan dan lakukan aktivitas berat saat energi masih cukup."],
-  ["Atur tempo (Pacing)", "Lakukan aktivitas secara perlahan dan membagi pekerjaan menjadi beberapa bagian dan jangan memaksakan diri."],
-  ["Prioritaskan (Prioritizing)", "Dahulukan aktivitas yang paling penting. Tunda atau kurangi kegiatan yang mendesak."],
-  [
-    "Atur posisi (Positioning)",
-    "Lakukan aktivitas dengan posisi yang nyaman, misalnya duduk saat mandi atau menyiapkan makanan dan hindari membungkuk atau berdiri terlalu lama untuk mengurangi penggunaan energi.",
-  ],
+  ["Rencanakan (Planning)", "Kerjakan yang berat saat energi masih cukup.", "/img/ilustrasi-checklist.svg"],
+  ["Atur tempo (Pacing)", "Bagi pekerjaan jadi beberapa bagian, lakukan perlahan.", "/img/web/icon-clock.svg"],
+  ["Prioritaskan (Prioritizing)", "Dahulukan yang penting, minta bantuan untuk yang berat.", "/img/web/icon-star.svg"],
+  ["Atur posisi (Positioning)", "Duduk saat mandi atau memasak. Hindari membungkuk lama.", "/img/web/modul3-ilustrasi-memutar-bahu.svg"],
 ] as const;
 
+/** Gambar baterai energi: 2 dari 4 sel terisi. */
+function Baterai({ web = false }: { web?: boolean }) {
+  return (
+    <div className="flex shrink-0 items-center" aria-hidden="true">
+      <div className={`flex gap-1 rounded-lg border-[3px] border-teal-dark p-1 ${web ? "h-14 w-24" : "h-11 w-20"}`}>
+        {[0, 1, 2, 3].map((i) => (
+          <span key={i} className={`flex-1 rounded-sm ${i < 2 ? "bg-teal" : "bg-white"}`} />
+        ))}
+      </div>
+      <span className={`rounded-r-sm bg-teal-dark ${web ? "h-6 w-1.5" : "h-5 w-1.5"}`} />
+    </div>
+  );
+}
+
+function GambarHemat({ src, web = false }: { src: string; web?: boolean }) {
+  return (
+    <span className={`flex shrink-0 items-center justify-center rounded-2xl bg-white ${web ? "size-16" : "size-14"}`}>
+      <img src={src} alt="" width={48} height={48} className={`object-contain ${web ? "size-12" : "size-10"}`} />
+    </span>
+  );
+}
+
 const AKTIVITAS = [
-  ["Selingi dengan istirahat.", "Beristirahat sejenak 10–15 menit di antara kegiatan."],
-  ["Tidur siang secukupnya.", "Sekitar 20–30 menit agar tidur malam tetap nyenyak."],
-  ["Buat jadwal harian.", "Tuliskan kapan beraktivitas dan kapan beristirahat."],
-  ["Pilih waktu terbaik.", "Lakukan kegiatan yang lebih berat saat energi Anda paling baik."],
+  ["Selingi istirahat.", "10–15 menit di antara kegiatan."],
+  ["Tidur siang.", "20–30 menit, agar malam tetap nyenyak."],
+  ["Buat jadwal harian.", "Kapan beraktivitas, kapan istirahat."],
+  ["Pilih waktu terbaik.", "Yang berat saat energi paling baik."],
 ] as const;
 
 const ISI_MATERI = [
   { href: "#m2-hemat", label: "Cara menghemat energi" },
-  { href: "#m2-aktivitas", label: "Mengatur aktivitas dan waktu istirahat" },
-  { href: "#m2-harian", label: "Manajemen energi sehari-hari" },
+  { href: "#m2-aktivitas", label: "Aktivitas dan istirahat" },
+  { href: "#m2-harian", label: "Energi seperti baterai" },
 ];
 
-const PENGANTAR =
-  "Selama kemoterapi, energi tubuh lebih terbatas. Dengan mengatur cara beraktivitas, Anda tetap bisa melakukan hal penting tanpa kehabisan tenaga.";
-const BATERAI =
-  "Gunakan untuk hal yang paling penting, isi ulang dengan istirahat, dan jangan memaksakan diri saat baterai hampir habis.";
+const PENGANTAR = "Energi terbatas selama kemoterapi. Atur agar tidak cepat habis.";
+const BATERAI = "Pakai untuk yang penting. Isi ulang dengan istirahat.";
 
 async function Modul2() {
   const { modul } = await getProgram();
@@ -88,15 +106,18 @@ function TampilanHp({ lanjutTerbuka }: { lanjutTerbuka: boolean }) {
 
         <h2 className="text-xl font-extrabold tracking-[-0.2px]">Cara menghemat energi</h2>
         <div className="flex flex-col gap-2.5">
-          {HEMAT.map(([judul, isi]) => (
-            <div key={judul} className="flex flex-col gap-1 rounded-[14px] bg-[#fafaf9] px-4 py-3.5">
-              <p className="text-[15px] font-extrabold">{judul}</p>
-              <p className="text-[13px] leading-normal text-ink-2">{isi}</p>
+          {HEMAT.map(([judul, isi, gambar]) => (
+            <div key={judul} className="flex items-center gap-3.5 rounded-[14px] bg-teal-soft px-3.5 py-3">
+              <GambarHemat src={gambar} />
+              <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <p className="text-[15px] font-extrabold">{judul}</p>
+                <p className="text-[13px] leading-normal text-ink-2">{isi}</p>
+              </div>
             </div>
           ))}
         </div>
 
-        <h2 className="text-xl font-extrabold tracking-[-0.2px]">Mengatur aktivitas dan waktu istirahat</h2>
+        <h2 className="text-xl font-extrabold tracking-[-0.2px]">Aktivitas dan istirahat</h2>
         <ol className="flex flex-col gap-3 rounded-2xl bg-lavender-soft p-4">
           {AKTIVITAS.map(([tebal, isi], i) => (
             <li key={i} className="flex items-start gap-2.5">
@@ -108,11 +129,10 @@ function TampilanHp({ lanjutTerbuka }: { lanjutTerbuka: boolean }) {
           ))}
         </ol>
 
-        <h2 className="text-xl font-extrabold tracking-[-0.2px]">Manajemen energi sehari-hari</h2>
-        <div className="flex flex-col gap-1.5 rounded-2xl bg-teal-soft p-[18px]">
-          <p className="text-[26px] font-extrabold text-teal-dark">4P</p>
-          <p className="text-base font-extrabold">Bayangkan energi Anda seperti baterai.</p>
-          <p className="text-[13px] leading-normal">{BATERAI}</p>
+        <h2 className="text-xl font-extrabold tracking-[-0.2px]">Energi seperti baterai</h2>
+        <div className="flex items-center gap-4 rounded-2xl bg-teal-soft p-[18px]">
+          <Baterai />
+          <p className="min-w-0 flex-1 text-sm leading-normal font-semibold">{BATERAI}</p>
         </div>
 
         <div className="flex flex-col gap-2.5 pt-1.5">
@@ -169,16 +189,19 @@ function TampilanWeb({ lanjutTerbuka }: { lanjutTerbuka: boolean }) {
               Cara menghemat energi
             </h2>
             <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-              {HEMAT.map(([judul, isi]) => (
-                <div key={judul} className="flex flex-col gap-1.5 rounded-2xl bg-paper px-5 py-[18px]">
-                  <p className="text-base font-extrabold">{judul}</p>
-                  <p className="text-sm leading-normal text-ink-2">{isi}</p>
+              {HEMAT.map(([judul, isi, gambar]) => (
+                <div key={judul} className="flex items-center gap-4 rounded-2xl bg-teal-soft px-4 py-4">
+                  <GambarHemat src={gambar} web />
+                  <div className="flex min-w-0 flex-1 flex-col gap-1">
+                    <p className="text-base font-extrabold">{judul}</p>
+                    <p className="text-sm leading-normal text-ink-2">{isi}</p>
+                  </div>
                 </div>
               ))}
             </div>
 
             <h2 id="m2-aktivitas" className="scroll-mt-6 text-2xl font-extrabold tracking-[-0.24px]">
-              Mengatur aktivitas dan waktu istirahat
+              Aktivitas dan istirahat
             </h2>
             <ol className="flex flex-col gap-3.5 rounded-[18px] bg-lavender-soft p-[22px]">
               {AKTIVITAS.map(([tebal, isi], i) => (
@@ -194,14 +217,11 @@ function TampilanWeb({ lanjutTerbuka }: { lanjutTerbuka: boolean }) {
             </ol>
 
             <h2 id="m2-harian" className="scroll-mt-6 text-2xl font-extrabold tracking-[-0.24px]">
-              Manajemen energi sehari-hari
+              Energi seperti baterai
             </h2>
             <div className="flex items-center gap-[22px] rounded-[18px] bg-teal-soft px-[26px] py-6">
-              <p className="shrink-0 text-[40px] font-extrabold text-teal-dark">4P</p>
-              <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <p className="text-lg font-extrabold">Bayangkan energi Anda seperti baterai.</p>
-                <p className="text-[15px] leading-normal text-ink-2">{BATERAI}</p>
-              </div>
+              <Baterai web />
+              <p className="min-w-0 flex-1 text-lg leading-normal font-bold">{BATERAI}</p>
             </div>
 
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -217,7 +237,7 @@ function TampilanWeb({ lanjutTerbuka }: { lanjutTerbuka: boolean }) {
                 terbuka={lanjutTerbuka}
                 className="flex h-14 items-center justify-center rounded-2xl bg-red px-7 text-lg font-bold whitespace-nowrap text-white transition hover:brightness-95"
               >
-                Lanjut: Modul 3 Latihan fisik ringan
+                Lanjut ke Modul 3
               </TautanLanjut>
             </div>
           </article>

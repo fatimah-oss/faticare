@@ -76,7 +76,7 @@ function TampilanHp() {
       <div className="relative flex flex-1 flex-col gap-3.5 px-5 pt-5 pb-6">
         <div className="flex flex-col gap-1.5 text-white">
           <h1 className="text-[26px] font-extrabold tracking-[-0.26px]">Bantuan</h1>
-          <p className="text-[15px] leading-normal">Hubungi tim kesehatan Anda kapan pun ada yang terasa tidak biasa.</p>
+          <p className="text-[15px] leading-normal">Ada yang terasa tidak biasa? Hubungi kami.</p>
         </div>
 
         {/* Darurat */}
@@ -91,7 +91,7 @@ function TampilanHp() {
             <p className="text-sm font-bold">Darurat</p>
             <p className="text-[28px] font-extrabold whitespace-nowrap text-red">{NOMOR}</p>
             <p className="text-[13px] text-ink-2">
-              RSPAU dr. S. Hardjolukito. Untuk keadaan darurat, hubungi nomor ini atau datang ke IGD.
+              RSPAU dr. S. Hardjolukito · Darurat: telepon atau ke IGD.
             </p>
           </div>
         </a>
@@ -138,7 +138,7 @@ function TampilanWeb() {
         {/* Judul halaman */}
         <div className="relative flex flex-col gap-1.5 text-white">
           <h1 className="text-[28px] font-extrabold tracking-[-0.34px] xl:text-[34px]">Bantuan dan informasi kesehatan</h1>
-          <p className="text-[17px]">Hubungi tim kesehatan Anda kapan pun ada yang terasa tidak biasa.</p>
+          <p className="text-[17px]">Ada yang terasa tidak biasa? Hubungi kami.</p>
         </div>
 
         {/* Kontak */}
@@ -153,7 +153,7 @@ function TampilanWeb() {
             </span>
             <span className="text-[34px] font-extrabold whitespace-nowrap text-red xl:text-[40px]">{NOMOR}</span>
             <span className="text-[15px] leading-[1.5]">
-              RSPAU dr. S. Hardjolukito. Untuk keadaan darurat, segera hubungi nomor ini atau datang ke IGD.
+              RSPAU dr. S. Hardjolukito · Darurat: telepon atau ke IGD.
             </span>
           </a>
           <div className="flex min-w-0 flex-1 flex-col gap-2.5 rounded-[22px] bg-teal-soft p-[22px]">
@@ -165,7 +165,7 @@ function TampilanWeb() {
 
         {/* Tanda bahaya */}
         <div className="flex flex-col gap-3.5 rounded-3xl bg-red-soft p-6">
-          <h2 className="text-xl font-extrabold">Segera hubungi tim kesehatan jika Anda mengalami:</h2>
+          <h2 className="text-xl font-extrabold">Segera hubungi jika mengalami:</h2>
           <ul className="grid grid-cols-2 gap-2.5 xl:grid-cols-3">
             {TANDA_BAHAYA.map((t) => (
               <li key={t} className="flex items-center gap-2.5 rounded-[14px] bg-white px-3.5 py-3">

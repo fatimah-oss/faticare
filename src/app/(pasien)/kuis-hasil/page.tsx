@@ -311,9 +311,6 @@ function TampilanWeb({ d, sub }: { d: Data; sub: string }) {
               </div>
             ))}
           </div>
-          <p className="text-[13px] text-ink-2">
-            Kunci sudah disesuaikan dengan isi soal. Mohon dicek ulang oleh perawat atau pembimbing sebelum dipakai.
-          </p>
         </div>
       </div>
     </HalamanWeb>

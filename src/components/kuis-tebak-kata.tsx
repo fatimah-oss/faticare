@@ -233,7 +233,7 @@ export function KuisTebakKata({ awal, lonceng }: { awal: (string | null)[]; lonc
             Tebak Kata
           </>
         }
-        sub="Baca petunjuknya, lalu lengkapi huruf yang kosong."
+        sub="Lengkapi huruf yang kosong."
       >
         <div className="relative flex items-start gap-6">
           <div className="flex min-w-0 flex-1 flex-col gap-5 rounded-[26px] border border-line bg-white px-8 py-9 xl:px-11">
@@ -249,7 +249,7 @@ export function KuisTebakKata({ awal, lonceng }: { awal: (string | null)[]; lonc
 
             {kotakHuruf({ web: true })}
             <p className="text-[13px] text-ink-2">
-              Huruf berwarna abu-abu sudah diberikan. Ketik huruf pada kotak yang kosong.
+              Isi kotak yang kosong.
             </p>
 
             {umpan({ web: true })}

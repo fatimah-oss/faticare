@@ -21,15 +21,14 @@ type Data = Awaited<ReturnType<typeof ambil>>;
 async function ambil() {
   const p = await getProgram();
   const kini = p.kuisMingguIni;
-  const sebelum = p.kuis[kini.n - 2];
   const selesai = p.kuis.filter((k) => k.ada);
   const terakhir = selesai[selesai.length - 1] ?? null;
   const posisi =
     p.hariKe > 21
-      ? { hp: "Program 21 hari sudah selesai. Semua kuis tetap bisa dikerjakan ulang.", web: "Program 21 hari sudah selesai. Semua kuis tetap bisa dikerjakan ulang kapan saja." }
+      ? { hp: "Program selesai. Kuis bisa diulang.", web: "Program selesai. Kuis bisa diulang kapan saja." }
       : {
-          hp: `Anda berada di Minggu ${p.mingguAktif} (hari ke-${p.hariKe} dari 21). Kuis berikutnya terbuka otomatis saat minggu baru.`,
-          web: `Anda sedang berada di Minggu ${p.mingguAktif} (hari ke-${p.hariKe} dari 21). Kuis berikutnya otomatis terbuka saat memasuki minggu baru.`,
+          hp: `Minggu ${p.mingguAktif} · hari ke-${p.hariKe} dari 21`,
+          web: `Minggu ${p.mingguAktif} · hari ke-${p.hariKe} dari 21`,
         };
   return {
     kuis: p.kuis,
@@ -37,8 +36,7 @@ async function ambil() {
     lonceng: !kini.ada,
     // Sama dengan dashboard: pemberitahuan hanya bila kuis minggu ini belum dikerjakan.
     notif: !kini.ada
-      ? `Notifikasi akhir minggu: "Saatnya mengerjakan Kuis Minggu ${kini.n}.` +
-        (sebelum?.ada ? ` Nilai Kuis ${sebelum.n} Anda (${sebelum.nilai}/100) sudah tersimpan."` : `"`)
+      ? `Saatnya mengerjakan Kuis Minggu ${kini.n}.`
       : null,
     terakhir,
   };
@@ -48,7 +46,7 @@ async function DaftarKuis() {
   const d = await ambil();
   return (
     <>
-      <HalamanHp judul="Kuis Mingguan" sub="Satu kuis setiap minggu selama 3 minggu." lonceng={d.lonceng}>
+      <HalamanHp judul="Kuis Mingguan" sub="Satu kuis setiap minggu." lonceng={d.lonceng}>
         <div className="flex flex-col gap-3.5 rounded-[22px] border border-line bg-white p-[18px]">
           <h2 className="text-[20px] font-extrabold">Pilih kuis minggu ini</h2>
           <p className="text-[13px] leading-[1.5] text-ink-2">{d.posisi.hp}</p>
@@ -64,7 +62,7 @@ async function DaftarKuis() {
         <KartuTenang />
       </HalamanHp>
 
-      <HalamanWeb judul="Kuis Mingguan" sub="Satu kuis setiap minggu selama 3 minggu. Kuis terbuka sesuai jadwal.">
+      <HalamanWeb judul="Kuis Mingguan" sub="Satu kuis setiap minggu.">
         <div className="relative flex items-start gap-5 xl:gap-6">
           <div className="flex min-w-0 flex-1 flex-col gap-5 rounded-[26px] border border-line bg-white px-7 py-8 xl:px-11 xl:py-9">
             <h2 className="text-[24px] font-extrabold xl:text-[26px]">Pilih kuis minggu ini</h2>
@@ -218,7 +216,7 @@ function RiwayatNilai({ t }: { t: Data["terakhir"] }) {
         <span className="text-lg font-extrabold xl:text-xl">Riwayat nilai</span>
         <span className="text-[38px] font-extrabold xl:text-[44px]">— /100</span>
         <span className="text-[13px] leading-[1.5] text-ink-2">
-          Belum ada kuis yang dikerjakan. Nilai mingguan tersimpan, tidak tertimpa kuis berikutnya.
+          Belum ada kuis yang dikerjakan.
         </span>
       </div>
     );
@@ -230,7 +228,7 @@ function RiwayatNilai({ t }: { t: Data["terakhir"] }) {
       <span className="text-lg font-extrabold xl:text-xl">Riwayat nilai</span>
       <span className="text-[38px] font-extrabold xl:text-[44px]">{t.nilai} /100</span>
       <span className="text-[13px] leading-[1.5] text-ink-2">
-        Minggu {t.n}. Nilai mingguan tersimpan, tidak tertimpa kuis berikutnya.
+        Kuis Minggu {t.n}
       </span>
     </Link>
   );

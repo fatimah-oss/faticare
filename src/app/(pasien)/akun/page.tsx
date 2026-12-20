@@ -11,8 +11,8 @@ import { BarisInfo, Pengingat } from "./klien";
 
 export const metadata: Metadata = { title: "Akun" };
 
-const PESAN_SANDI = "Untuk mengubah kata sandi, hubungi perawat Anda di Ruang Camar.";
-const PESAN_HP = "Nomor HP dipakai untuk masuk dan belum bisa diubah sendiri. Hubungi perawat bila perlu menggantinya.";
+const PESAN_SANDI = "Hubungi perawat di Ruang Camar untuk mengubahnya.";
+const PESAN_HP = "Hubungi perawat untuk mengganti nomor HP.";
 
 /* HP-12 / Web-12 Akun (dari faticare2/akun.html), diisi profil & biodata pasien. */
 export default function AkunPage() {
@@ -153,7 +153,7 @@ function TampilanHp({ d }: { d: Data }) {
           </Link>
           <h1 className="text-2xl font-extrabold tracking-[-0.48px] text-white">Akun saya</h1>
         </div>
-        <p className="text-sm leading-[1.55] font-medium text-white">Kelola profil, biodata, dan pengaturan aplikasi Anda.</p>
+        <p className="text-sm leading-[1.55] font-medium text-white">Profil dan pengaturan.</p>
       </header>
 
       <div className="relative -mt-14 flex flex-col gap-4 px-5 pb-8">
@@ -259,7 +259,7 @@ function TampilanWeb({ d }: { d: Data }) {
         <div className="relative flex items-center gap-4">
           <div className="flex min-w-0 flex-1 flex-col gap-1.5">
             <h1 className="text-[30px] font-extrabold tracking-[-0.34px] text-white xl:text-[34px]">Akun saya</h1>
-            <p className="text-base text-white">Kelola profil, biodata, dan pengaturan aplikasi FatiCare Anda.</p>
+            <p className="text-base text-white">Profil dan pengaturan.</p>
           </div>
         </div>
 

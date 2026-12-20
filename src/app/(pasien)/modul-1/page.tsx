@@ -21,50 +21,44 @@ export default function Modul1Page() {
 const TANDA = [
   {
     judul: "Fisik",
-    hp: "Badan terasa sangat lemas, berat, dan cepat habis tenaga dan sulit beraktivitas.",
-    web: "Badan terasa sangat lemas, berat, dan cepat habis tenaga dan sulit beraktivitas.",
+    hp: "Lemas, badan berat, cepat habis tenaga.",
+    web: "Lemas, badan berat, cepat habis tenaga.",
     latar: "bg-red-soft",
     img: "fisik",
   },
   {
     judul: "Pikiran",
-    hp: "Sering lupa, sulit fokus, atau pikiran terasa berkabut (brain fog).",
-    web: "Sering lupa, sulit fokus, atau pikiran terasa lambat seperti berkabut (brain fog).",
+    hp: "Sulit fokus, mudah lupa (brain fog).",
+    web: "Sulit fokus, mudah lupa (brain fog).",
     latar: "bg-lavender-soft",
     img: "pikiran",
   },
   {
     judul: "Emosi",
-    hp: "Mudah cemas, sedih, atau kehilangan semangat karena kelelahan.",
-    web: "Mudah cemas, sedih, atau kehilangan semangat karena kelelahan.",
+    hp: "Cemas, sedih, kurang semangat.",
+    web: "Cemas, sedih, kurang semangat.",
     latar: "bg-teal-soft",
     img: "emosi",
   },
 ] as const;
 
 const EMOSI = [
-  ["Kenali perasaan Anda.", "Sadari ketika merasa sedih, takut, atau khawatir."],
-  ["Ceritakan keluhan Anda.", "Berbagi cerita dengan keluarga atau orang yang dipercaya."],
-  ["Lakukan latihan pernapasan.", "Tarik napas perlahan melalui hidung, kemudian keluarkan secara perlahan."],
-  ["Lakukan kegiatan yang disukai.", "Misalnya mendengarkan musik, membaca, atau beribadah sesuai kenyamanan."],
-  ["Mintalah bantuan.", "Jangan ragu menyampaikan keluhan kepada perawat atau tenaga kesehatan."],
+  ["Kenali perasaan.", "Sadari saat sedih atau khawatir."],
+  ["Bercerita.", "Kepada keluarga atau orang yang dipercaya."],
+  ["Latihan napas.", "Tarik lewat hidung, keluarkan perlahan. Pikiran jadi tenang."],
+  ["Lakukan yang disukai.", "Musik, membaca, atau beribadah."],
+  ["Minta bantuan.", "Sampaikan keluhan ke perawat."],
 ] as const;
 
 const ISI_MATERI = [
-  { href: "#m1-apa-itu", label: "Apa itu rasa lelah akibat kanker?" },
-  { href: "#m1-perbandingan", label: "Mengapa muncul saat kemoterapi?" },
-  { href: "#m1-tanda", label: "Tanda-tanda yang sering dirasakan" },
-  { href: "#m1-normal", label: "Apakah ini hal yang normal?" },
-  { href: "#m1-normal", label: "Kenapa kemoterapi bikin lemas?" },
-  { href: "#m1-tanda", label: "Dampaknya pada hari-hari Anda" },
-  { href: "#m1-emosi", label: "Cara sederhana mengelola emosi" },
-  { href: "#m1-pesan", label: "Pesan penting untuk Anda" },
+  { href: "#m1-apa-itu", label: "Apa itu fatigue?" },
+  { href: "#m1-tanda", label: "Tanda-tandanya" },
+  { href: "#m1-normal", label: "Anda tidak sendirian" },
+  { href: "#m1-emosi", label: "Mengelola emosi" },
 ];
 
-const PENGERTIAN =
-  "Rasa lelah ini adalah keletihan fisik, mental, dan emosional yang luar biasa berat dan terus-menerus muncul akibat penyakit kanker atau efek samping pengobatannya seperti kemoterapi.";
-const PENGANTAR_EMOSI =
-  "Selama menjalani kemoterapi, wajar apabila Anda merasa takut, khawatir, sedih, atau cemas. Perasaan tersebut perlu dikenali dan dikelola agar tidak semakin membebani diri. Beberapa cara sederhana yang dapat dilakukan:";
+const PENGERTIAN = "Lelah berat yang terus-menerus, di badan, pikiran, dan perasaan, akibat kanker atau kemoterapi.";
+const PENGANTAR_EMOSI = "Wajar merasa takut atau cemas. Coba cara ini:";
 
 async function Modul1() {
   const { modul } = await getProgram();
@@ -108,11 +102,11 @@ function TampilanHp({ lanjutTerbuka }: { lanjutTerbuka: boolean }) {
 
         <div className="flex flex-col gap-1.5 rounded-2xl border border-line bg-[#fafaf9] p-4 text-[15px]">
           <p className="font-extrabold">Lelah biasa</p>
-          <p className="leading-normal">Hilang setelah istirahat atau tidur pulas.</p>
+          <p className="leading-normal">Hilang setelah istirahat.</p>
         </div>
         <div className="flex flex-col gap-1.5 rounded-2xl bg-[#feeee8] p-4 text-[15px]">
           <p className="font-extrabold">Lelah akibat kemoterapi</p>
-          <p className="leading-normal">Tidak langsung hilang meskipun Anda sudah tidur cukup atau beristirahat seharian.</p>
+          <p className="leading-normal">Tidak hilang walau sudah cukup tidur.</p>
         </div>
 
         <h2 className="text-xl font-extrabold tracking-[-0.2px]">Tanda-tanda yang sering dirasakan</h2>
@@ -130,18 +124,13 @@ function TampilanHp({ lanjutTerbuka }: { lanjutTerbuka: boolean }) {
         ))}
 
         <div className="flex flex-col gap-1.5 rounded-[18px] bg-teal-soft p-[18px]">
-          <p className="text-center text-base font-extrabold">
-            Sekitar 8 dari 10 pasien kanker mengalami kelelahan terkait kanker selama menjalani pengobatan
-            <br />
-            Sangat normal
-            <br />
-            Anda tidak sendirian
-          </p>
-          <p className="text-sm leading-normal">Rasa lelah ini adalah respon alami tubuh yang sedang bekerja keras melawan sel kanker.</p>
+          <p className="text-center text-[40px] leading-none font-extrabold text-teal-dark">8/10</p>
+          <p className="text-center text-base font-extrabold">pasien merasakannya. Anda tidak sendirian.</p>
+          <p className="text-center text-sm leading-normal">Tubuh sedang bekerja keras melawan kanker.</p>
         </div>
 
         <h2 className="text-xl font-extrabold tracking-[-0.2px]">Cara sederhana mengelola emosi</h2>
-        <p className="text-center text-base leading-[1.65]">{PENGANTAR_EMOSI}</p>
+        <p className="text-base leading-[1.65]">{PENGANTAR_EMOSI}</p>
 
         <ol className="flex flex-col gap-3 rounded-2xl bg-lavender-soft p-4">
           {EMOSI.map(([tebal, isi], i) => (
@@ -199,7 +188,7 @@ function TampilanWeb({ lanjutTerbuka }: { lanjutTerbuka: boolean }) {
         <div className="relative flex items-start gap-5 xl:gap-7">
           <IsiMateri
             butir={ISI_MATERI}
-            cara="klik"
+            cara="layar"
             className="sticky top-8 flex w-[230px] shrink-0 flex-col gap-1.5 rounded-[22px] border border-line bg-white p-4 xl:w-[280px] xl:p-5"
           />
 
@@ -212,11 +201,11 @@ function TampilanWeb({ lanjutTerbuka }: { lanjutTerbuka: boolean }) {
             <div id="m1-perbandingan" className="flex scroll-mt-8 gap-4 text-base">
               <div className="flex min-w-0 flex-1 flex-col gap-2 rounded-[18px] border-2 border-line bg-paper p-5">
                 <p className="font-extrabold">Lelah biasa</p>
-                <p className="leading-[1.55]">Hilang setelah istirahat atau tidur pulas.</p>
+                <p className="leading-[1.55]">Hilang setelah istirahat.</p>
               </div>
               <div className="flex min-w-0 flex-1 flex-col gap-2 rounded-[18px] bg-[#feeee8] p-5">
                 <p className="font-extrabold">Lelah akibat kemoterapi</p>
-                <p className="leading-[1.55]">Tidak langsung hilang meskipun Anda sudah tidur cukup atau beristirahat seharian.</p>
+                <p className="leading-[1.55]">Tidak hilang walau sudah cukup tidur.</p>
               </div>
             </div>
 
@@ -238,11 +227,8 @@ function TampilanWeb({ lanjutTerbuka }: { lanjutTerbuka: boolean }) {
             <div id="m1-normal" className="flex scroll-mt-8 items-center gap-5 rounded-[20px] bg-teal-soft px-6 py-5">
               <p className="shrink-0 text-[38px] font-extrabold text-teal-dark xl:text-[44px]">8/10</p>
               <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <p className="text-lg font-extrabold xl:text-xl">
-                  Sekitar 8 dari 10 pasien kanker mengalami kelelahan terkait kanker selama menjalani pengobatan. Sangat normal, Anda
-                  tidak sendirian.
-                </p>
-                <p className="text-base leading-[1.55]">Rasa lelah ini adalah respon alami tubuh yang sedang bekerja keras melawan sel kanker.</p>
+                <p className="text-lg font-extrabold xl:text-xl">pasien merasakannya. Anda tidak sendirian.</p>
+                <p className="text-base leading-[1.55]">Tubuh sedang bekerja keras melawan kanker.</p>
               </div>
             </div>
 
@@ -277,7 +263,7 @@ function TampilanWeb({ lanjutTerbuka }: { lanjutTerbuka: boolean }) {
                 terbuka={lanjutTerbuka}
                 className="ml-auto flex h-14 items-center justify-center rounded-2xl bg-red px-6 text-base font-bold whitespace-nowrap text-white transition hover:brightness-95 xl:px-7 xl:text-lg"
               >
-                Lanjut: Mengapa muncul saat kemoterapi?
+                Lanjut ke Modul 2
               </TautanLanjut>
             </div>
           </article>

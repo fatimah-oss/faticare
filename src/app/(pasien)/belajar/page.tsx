@@ -21,25 +21,27 @@ export default function BelajarPage({ searchParams }: { searchParams: Cari }) {
 }
 
 /* Ringkasan tiap modul (teks statis dari HTML). */
-const RINGKAS: Record<number, { isi: string; satuanWeb: string }> = {
+const RINGKAS: Record<number, { isi: string; satuanWeb: string; gambar: string }> = {
   1: {
-    isi: "Pengertian, perbedaan dengan lelah biasa, penyebab, dampak, dan cara mengelola emosi.",
+    isi: "Apa itu fatigue, penyebab, dan dampaknya.",
     satuanWeb: "menit baca",
+    gambar: "/img/web/modul1-ilustrasi-fisik.svg",
   },
   2: {
-    isi: "Menghemat energi, mengatur aktivitas dan istirahat, manajemen energi sehari-hari.",
+    isi: "Hemat energi, atur aktivitas dan istirahat.",
     satuanWeb: "menit baca",
+    gambar: "/img/ilustrasi-checklist.svg",
   },
   3: {
-    isi: "Manfaat aktivitas fisik ringan dan panduan gerakan sesuai kemampuan.",
+    isi: "Gerakan ringan sesuai kemampuan.",
     satuanWeb: "menit latihan",
+    gambar: "/img/web/modul3-ilustrasi-memutar-bahu.svg",
   },
 };
 
 const JUDUL = "Saatnya Kenali dan Kelola Fatigue !";
-const SUB = "Ada tiga langkah pembelajaran yang telah disiapkan untuk menemanimu memahami dan mengelola rasa lelah.";
-const JADWAL =
-  "Modul dibuka bertahap selama 3 minggu intervensi: Minggu 1 Modul 1, Minggu 2 Modul 2, Minggu 3 Modul 3.";
+const SUB = "Tiga langkah untuk mengelola rasa lelah.";
+const JADWAL = "Satu modul terbuka setiap minggu.";
 
 type Data = Awaited<ReturnType<typeof ambil>>;
 type Materi = Data["materi"][number];
@@ -306,6 +308,15 @@ function KartuMateri({ m, ukuran }: { m: Materi; ukuran: "hp" | "web" }) {
           </span>
         </span>
       </span>
+      {web && (
+        <img
+          src={m.gambar}
+          alt=""
+          width={96}
+          height={96}
+          className={`size-20 shrink-0 self-center object-contain xl:size-24 ${m.terbuka ? "" : "opacity-40 grayscale"}`}
+        />
+      )}
     </>
   );
 

@@ -190,32 +190,32 @@ export function IsiMateri({
 const LATIHAN = [
   {
     judul: "Memutar bahu",
-    desc: "Mengurangi ketegangan dan membantu melancarkan peredaran darah.",
+    desc: "Mengurangi tegang, melancarkan darah.",
     img: "/img/web/modul3-ilustrasi-memutar-bahu-pmr.svg",
     langkah: [
-      "Duduk dengan posisi nyaman dan rileks.",
-      "Putar bahu ke depan perlahan sebanyak 5–10 putaran perlahan.",
-      "Ulangi dengan memutar bahu ke belakang sebanyak 5–10 putaran perlahan.",
+      "Duduk santai.",
+      "Putar bahu ke depan 5–10 kali.",
+      "Putar ke belakang 5–10 kali.",
     ],
   },
   {
     judul: "Mengangkat tangan",
-    desc: "Melemaskan otot lengan dan bahu, serta membantu napas terasa lebih lega.",
+    desc: "Melemaskan lengan, napas lebih lega.",
     img: "/img/web/modul3-ilustrasi-mengangkat-tangan.svg",
     langkah: [
-      "Duduk tegak bersandar dan kedua kaki menapak di lantai.",
-      "Angkat kedua tangan perlahan ke atas sambil menarik napas.",
-      "Turunkan tangan perlahan sambil membuang napas. Ulangi 5–10 kali.",
+      "Duduk tegak, kaki menapak.",
+      "Angkat tangan sambil tarik napas.",
+      "Turunkan sambil buang napas. Ulangi 5–10 kali.",
     ],
   },
   {
     judul: "Menekuk kaki santai",
-    desc: "Menjaga kelenturan sendi lutut dan membantu melancarkan aliran darah di kaki.",
+    desc: "Melenturkan lutut, melancarkan darah di kaki.",
     img: "/img/web/modul3-ilustrasi-menekuk-kaki.svg",
     langkah: [
-      "Duduk di kursi dengan kedua kaki menapak di lantai.",
-      "Luruskan satu kaki ke arah lantai hingga lurus, tahan 3 detik, lalu tekuk kembali.",
-      "Lakukan bergantian kiri dan kanan, masing-masing 5–10 kali.",
+      "Duduk di kursi, kaki menapak.",
+      "Luruskan satu kaki, tahan 3 detik, tekuk lagi.",
+      "Bergantian kiri-kanan, 5–10 kali.",
     ],
   },
 ] as const;
@@ -311,13 +311,13 @@ export function LatihanModul3({ navBawah, sidebar }: { navBawah: ReactNode; side
 
           <div className="rounded-2xl border border-line bg-[#fafaf9] px-3.5 py-3">
             <p className="text-sm leading-normal">
-              Manfaat: aktivitas fisik ringan membantu mengurangi rasa lelah, menjaga kekuatan otot, dan memperbaiki suasana hati.
+              Manfaat: mengurangi lelah, menjaga otot, memperbaiki suasana hati.
             </p>
           </div>
 
           <div className="flex items-start gap-2.5 rounded-2xl bg-red-soft px-3.5 py-3">
             <img src="/img/icon-alert-merah.svg" alt="" width={20} height={20} className="shrink-0" />
-            <p className="flex-1 text-sm leading-normal">Hentikan dan beristirahat jika merasa pusing, sesak napas, nyeri, atau mual memuncak.</p>
+            <p className="flex-1 text-sm leading-normal">Berhenti dan istirahat jika pusing, sesak napas, nyeri, atau mual.</p>
           </div>
         </section>
 
@@ -381,14 +381,14 @@ export function LatihanModul3({ navBawah, sidebar }: { navBawah: ReactNode; side
 
               <div className="rounded-[18px] border border-line bg-paper px-[18px] py-[clamp(8px,1.4vh,14px)]">
                 <p className="text-[clamp(13px,1.6vh,15px)] leading-normal">
-                  Manfaat: aktivitas fisik ringan membantu mengurangi rasa lelah, menjaga kekuatan otot, dan memperbaiki suasana hati.
+                  Manfaat: mengurangi lelah, menjaga otot, memperbaiki suasana hati.
                 </p>
               </div>
 
               <div className="flex items-start gap-3 rounded-[18px] bg-red-soft px-[18px] py-[clamp(8px,1.4vh,16px)]">
                 <img src="/img/web/modul3-icon-alert.svg" alt="" width={22} height={22} className="shrink-0" />
                 <p className="min-w-0 flex-1 text-[clamp(13px,1.6vh,15px)] leading-normal">
-                  Hentikan dan beristirahat jika merasa pusing, sesak napas, nyeri, atau mual memuncak.
+                  Berhenti dan istirahat jika pusing, sesak napas, nyeri, atau mual.
                 </p>
               </div>
             </div>

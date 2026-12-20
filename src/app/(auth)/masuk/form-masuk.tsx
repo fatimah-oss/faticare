@@ -26,7 +26,7 @@ export function FormMasuk() {
           </Link>
           <h1 className="absolute top-[106px] left-6 text-[38px] font-extrabold text-white">Masuk</h1>
           <p className="absolute top-[162px] left-6 w-[176px] text-[15px] leading-[1.5] font-semibold text-white">
-            Selamat datang kembali! Yuk, lanjutkan pendampinganmu.
+            Selamat datang kembali!
           </p>
         </header>
 
@@ -65,7 +65,7 @@ export function FormMasuk() {
           <details className="group flex flex-col items-end">
             <summary className="ml-auto cursor-pointer list-none text-sm font-bold text-teal-dark">Lupa kata sandi?</summary>
             <p className="mt-2 rounded-xl bg-teal-soft px-3.5 py-2.5 text-[13px] leading-[1.5] text-teal-dark">
-              Hubungi perawat atau tim peneliti FatiCare. Mereka akan mengatur ulang kata sandi Anda.
+              Hubungi perawat untuk mengatur ulang.
             </p>
           </details>
           <PesanForm teks={state.error} />
@@ -79,7 +79,7 @@ export function FormMasuk() {
           <div className="flex items-center gap-2">
             <img src="/img/masuk-icon-shield.svg" alt="" width={16} height={16} className="size-4 shrink-0" />
             <p className="flex-1 text-xs leading-[1.5] text-ink-2">
-              Demi keamanan data kesehatan Anda, Anda perlu masuk ulang setiap membuka aplikasi.
+              Demi keamanan, masuk ulang setiap membuka aplikasi.
             </p>
           </div>
           <div className="flex-1" />
@@ -113,18 +113,12 @@ export function FormMasuk() {
             <p className="max-w-[10.5em] text-[clamp(24px,4.6vh,44px)] leading-[1.15] font-extrabold tracking-[-0.44px]">
               Kenali tubuh Anda. Kelola energi Anda.
             </p>
-            <p className="max-w-[460px] text-[clamp(14px,2vh,19px)] leading-[1.55]">
-              Pendamping digital untuk memahami dan mengelola rasa lelah selama kemoterapi.
-            </p>
           </div>
         </section>
 
         <section className="flex min-h-0 min-w-0 flex-1 flex-col items-center overflow-y-auto px-8 py-[clamp(16px,5vh,48px)]">
           <form action={action} className="my-auto flex w-full max-w-[480px] flex-col gap-[clamp(10px,2.3vh,22px)]">
             <h1 className="text-[clamp(26px,4.2vh,40px)] leading-tight font-extrabold tracking-[-0.4px]">Masuk</h1>
-            <p className="text-[clamp(14px,1.8vh,17px)] leading-[1.5] text-ink-2">
-              Selamat datang kembali. Isi nama lengkap dan kata sandi Anda.
-            </p>
             <div className="flex flex-col gap-[clamp(4px,0.8vh,8px)]">
               <label htmlFor="web-nama" className="text-[clamp(14px,1.7vh,16px)] font-bold">Nama lengkap</label>
               <input
@@ -165,7 +159,7 @@ export function FormMasuk() {
             <div className="flex items-start gap-2.5 rounded-xl border border-line bg-paper px-4 py-[clamp(8px,1.5vh,14px)]">
               <img src="/img/web/masuk-icon-info.svg" alt="" width={20} height={20} className="size-5 shrink-0" />
               <p className="flex-1 text-[clamp(13px,1.6vh,15px)] leading-[1.5] text-ink-2">
-                Demi keamanan data Anda, Anda perlu masuk kembali setiap kali membuka FatiCare.
+                Demi keamanan, masuk ulang setiap membuka FatiCare.
               </p>
             </div>
             <p className="flex justify-center gap-1.5 text-[clamp(14px,1.7vh,16px)] whitespace-nowrap">

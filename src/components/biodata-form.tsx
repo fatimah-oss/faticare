@@ -229,7 +229,7 @@ function IsianHp({ n }: { n: Nilai }) {
 
       <Judul
         judul="Kondisi kesehatan"
-        ket="Membantu perawat menyesuaikan pendampingan untuk Anda."
+        ket="Untuk pendampingan perawat."
         kelasJudul="text-[15px] font-bold"
         kelasKet="text-sm text-ink-2"
         jarak="h-1"
@@ -415,7 +415,7 @@ function IsianWeb({ n, v }: { n: Nilai; v: "web" | "dialog" }) {
 
       <Judul
         judul="Kondisi kesehatan"
-        ket="Membantu perawat menyesuaikan materi dan pendampingan untuk Anda."
+        ket="Untuk pendampingan perawat."
         kelasJudul={k.lbl}
         kelasKet={k.ket}
         jarak="h-1.5"
@@ -461,7 +461,7 @@ function IsianWeb({ n, v }: { n: Nilai; v: "web" | "dialog" }) {
 
       <Judul
         judul="Informasi manajemen kelelahan"
-        ket="Membantu perawat mengetahui informasi yang sudah Anda terima sebelumnya."
+        ket="Informasi yang pernah Anda terima."
         kelasJudul={k.lbl}
         kelasKet={k.ket}
         jarak="h-1.5"

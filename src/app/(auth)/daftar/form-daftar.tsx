@@ -34,7 +34,7 @@ export function FormDaftar() {
           </Link>
           <h1 className="absolute top-[106px] left-6 text-[38px] font-extrabold whitespace-nowrap text-white">Daftar</h1>
           <p className="absolute top-[162px] left-6 w-[186px] text-[15px] leading-[1.5] font-semibold text-white">
-            Buat akun untuk mulai mengelola lelahmu bersama FatiCare.
+            Mulai kelola lelahmu.
           </p>
         </header>
 
@@ -140,7 +140,7 @@ export function FormDaftar() {
           <div className="relative flex shrink-0 flex-col gap-[clamp(8px,2vh,20px)]">
             <p className="max-w-[460px] text-[clamp(24px,4.6vh,44px)] leading-[1.15] font-extrabold tracking-[-0.44px]">Anda tidak sendirian.</p>
             <p className="max-w-[460px] text-[clamp(14px,2vh,19px)] leading-[1.55]">
-              Hampir 8 dari 10 pasien kemoterapi mengalami rasa lelah yang sama. Mari belajar mengelolanya bersama.
+              8 dari 10 pasien kemoterapi merasakan lelah yang sama.
             </p>
           </div>
         </section>
@@ -148,7 +148,6 @@ export function FormDaftar() {
         <section className="flex min-h-0 min-w-0 flex-1 flex-col items-center overflow-y-auto px-8 py-[clamp(16px,5vh,48px)]">
           <form action={action} className="my-auto flex w-full max-w-[480px] flex-col gap-[clamp(10px,2.3vh,22px)]">
             <h1 className="text-[clamp(28px,4.2vh,40px)] leading-tight font-extrabold tracking-[-0.4px]">Buat akun</h1>
-            <p className="text-[clamp(14px,1.8vh,17px)] leading-[1.5] text-ink-2">Cukup tiga data. Biodata lain bisa dilengkapi nanti.</p>
             <div className="flex flex-col gap-[clamp(4px,0.8vh,8px)]">
               <label htmlFor="web-nama" className="text-[clamp(14px,1.7vh,16px)] font-bold">Nama lengkap</label>
               <input id="web-nama" name="nama" type="text" autoComplete="name" required placeholder="Contoh: Sari Wulandari" defaultValue={state.fields?.nama} className={INPUT_WEB} />

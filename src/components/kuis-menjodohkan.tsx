@@ -154,7 +154,7 @@ export function KuisMenjodohkan({ lonceng }: { lonceng: boolean }) {
       </HalamanHp>
 
       {/* Web-08c */}
-      <HalamanWeb kecil judul={judul} sub="Pasangkan kata di Kolom A dengan arti yang tepat di Kolom B.">
+      <HalamanWeb kecil judul={judul} sub="Pasangkan kata dengan artinya.">
         <div className="relative flex items-start gap-6">
           <div className="flex min-w-0 flex-1 flex-col gap-5 rounded-[26px] border border-line bg-white px-8 py-9 xl:px-11">
             <div className="flex items-center justify-between gap-4">
