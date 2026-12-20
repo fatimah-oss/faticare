@@ -25,17 +25,17 @@ const RINGKAS: Record<number, { isi: string; satuanWeb: string; gambar: string }
   1: {
     isi: "Apa itu fatigue, penyebab, dan dampaknya.",
     satuanWeb: "menit baca",
-    gambar: "/img/web/modul1-ilustrasi-fisik.svg",
+    gambar: "/img/web/belajar-modul-1.png",
   },
   2: {
     isi: "Hemat energi, atur aktivitas dan istirahat.",
     satuanWeb: "menit baca",
-    gambar: "/img/ilustrasi-checklist.svg",
+    gambar: "/img/web/belajar-modul-2.png",
   },
   3: {
     isi: "Gerakan ringan sesuai kemampuan.",
     satuanWeb: "menit latihan",
-    gambar: "/img/web/modul3-ilustrasi-memutar-bahu.svg",
+    gambar: "/img/web/belajar-modul-3.png",
   },
 };
 
@@ -142,6 +142,7 @@ function TampilanHp({ d }: { d: Data }) {
               <span className="text-[13px] font-bold text-ink-2">3 minggu</span>
             </p>
           </div>
+          <img src="/img/web/belajar-jadwal.png" alt="" width={64} height={64} className="size-16 shrink-0 self-center mix-blend-multiply" />
         </div>
 
         <div className="flex items-center gap-3 rounded-[18px] bg-lavender-soft p-4">
@@ -212,6 +213,7 @@ function TampilanWeb({ d }: { d: Data }) {
                 <span className="text-sm font-bold text-ink-2">3 minggu</span>
               </p>
             </div>
+            <img src="/img/web/belajar-jadwal.png" alt="" width={96} height={96} className="size-24 shrink-0 self-center mix-blend-multiply xl:size-28" />
           </div>
         </div>
 
@@ -300,23 +302,21 @@ function KartuMateri({ m, ukuran }: { m: Materi; ukuran: "hp" | "web" }) {
         </span>
         <span className={`text-ink-2 ${web ? "text-[15px] leading-normal" : "text-sm leading-[1.45]"}`}>{m.isi}</span>
         <span className={`flex items-center ${web ? "gap-3 pt-2" : "gap-2.5 pt-1.5"}`}>
-          <span className={`rounded-full font-bold ${web ? "px-3 py-[5px] text-[13px]" : "px-2.5 py-1 text-xs"} ${lencana.kelas}`}>
+          <span className={`rounded-full font-bold whitespace-nowrap ${web ? "px-3 py-[5px] text-[13px]" : "px-2.5 py-1 text-xs"} ${lencana.kelas}`}>
             {lencana.teks}
           </span>
-          <span className={`font-bold text-ink-2 ${web ? "text-sm" : "text-[13px]"}`}>
+          <span className={`font-bold whitespace-nowrap text-ink-2 ${web ? "text-sm" : "text-[13px]"}`}>
             {m.menit} {web ? m.satuanWeb : "menit"}
           </span>
         </span>
       </span>
-      {web && (
-        <img
-          src={m.gambar}
-          alt=""
-          width={96}
-          height={96}
-          className={`size-20 shrink-0 self-center object-contain xl:size-24 ${m.terbuka ? "" : "opacity-40 grayscale"}`}
-        />
-      )}
+      <img
+        src={m.gambar}
+        alt=""
+        width={96}
+        height={96}
+        className={`shrink-0 self-center object-contain mix-blend-multiply ${web ? "size-24 xl:size-28" : "size-16"} ${m.terbuka ? "" : "opacity-40 grayscale"}`}
+      />
     </>
   );
 
