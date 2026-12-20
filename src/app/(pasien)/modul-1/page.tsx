@@ -114,7 +114,7 @@ function TampilanHp({ lanjutTerbuka }: { lanjutTerbuka: boolean }) {
         {TANDA.map((t) => (
           <div key={t.judul} className="flex items-center gap-3.5 rounded-[18px] border border-line p-3">
             <div className={`flex size-[88px] shrink-0 items-center justify-center rounded-2xl ${t.latar}`}>
-              <img src={`/img/ilustrasi-tanda-${t.img}.svg`} alt="" width={77} height={70} />
+              <img src={`/img/web/modul1-${t.img}.png`} alt="" width={80} height={80} className="size-20 mix-blend-multiply" />
             </div>
             <div className="flex min-w-0 flex-1 flex-col gap-1">
               <p className="text-base font-extrabold">{t.judul}</p>
@@ -124,6 +124,7 @@ function TampilanHp({ lanjutTerbuka }: { lanjutTerbuka: boolean }) {
         ))}
 
         <div className="flex flex-col gap-1.5 rounded-[18px] bg-teal-soft p-[18px]">
+          <img src="/img/web/modul1-bersama.png" alt="" width={120} height={120} className="size-30 self-center mix-blend-multiply" />
           <p className="text-center text-[40px] leading-none font-extrabold text-teal-dark">8/10</p>
           <p className="text-center text-base font-extrabold">pasien merasakannya. Anda tidak sendirian.</p>
           <p className="text-center text-sm leading-normal">Tubuh sedang bekerja keras melawan kanker.</p>
@@ -215,8 +216,8 @@ function TampilanWeb({ lanjutTerbuka }: { lanjutTerbuka: boolean }) {
             <div className="grid grid-cols-3 gap-3 xl:gap-4">
               {TANDA.map((t) => (
                 <div key={t.judul} className="flex min-w-0 flex-col gap-2.5 rounded-[20px] border-2 border-line p-3.5 xl:p-[18px]">
-                  <div className={`flex h-[120px] items-center justify-center rounded-[14px] ${t.latar}`}>
-                    <img src={`/img/web/modul1-ilustrasi-${t.img}.svg`} alt="" width={110} height={100} />
+                  <div className={`flex h-[136px] items-center justify-center rounded-[14px] ${t.latar}`}>
+                    <img src={`/img/web/modul1-${t.img}.png`} alt="" width={112} height={112} className="size-28 mix-blend-multiply" />
                   </div>
                   <p className="text-[17px] font-extrabold">{t.judul}</p>
                   <p className="text-[15px] leading-normal text-ink-2">{t.web}</p>
@@ -230,6 +231,7 @@ function TampilanWeb({ lanjutTerbuka }: { lanjutTerbuka: boolean }) {
                 <p className="text-lg font-extrabold xl:text-xl">pasien merasakannya. Anda tidak sendirian.</p>
                 <p className="text-base leading-[1.55]">Tubuh sedang bekerja keras melawan kanker.</p>
               </div>
+              <img src="/img/web/modul1-bersama.png" alt="" width={112} height={112} className="size-28 shrink-0 mix-blend-multiply" />
             </div>
 
             <h2 id="m1-emosi" className="scroll-mt-8 text-[22px] font-extrabold tracking-[-0.24px] xl:text-2xl">
