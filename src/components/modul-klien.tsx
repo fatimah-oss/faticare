@@ -325,8 +325,9 @@ export function LatihanModul3({ navBawah, sidebar }: { navBawah: ReactNode; side
         {navBawah}
       </main>
 
-      {/* Web-06 Modul 3 - Latihan fisik ringan (Website · Desktop, >= 640px) */}
-      <div className="web-frame hidden h-dvh items-stretch overflow-hidden bg-latar lg:flex">
+      {/* Web-06 Modul 3 - Latihan fisik ringan (Website · Desktop, >= 640px).
+          Diberi web-skala seperti halaman pasien lain; tingginya dibagi skala agar tetap pas satu layar. */}
+      <div className="web-frame web-skala hidden h-[calc(100dvh/var(--skala,1))] items-stretch overflow-hidden bg-latar lg:flex">
         {sidebar}
 
         <div className="relative flex min-h-0 min-w-0 flex-1 flex-col gap-[clamp(10px,2vh,20px)] px-6 py-[clamp(16px,3.2vh,32px)] xl:px-12">

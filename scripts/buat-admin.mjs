@@ -31,9 +31,25 @@ const u = username.trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
 const email = `${u}@${process.env.ADMIN_EMAIL_DOMAIN || "admin.faticare.app"}`;
 const supabase = createClient(url, secret, { auth: { persistSession: false, autoRefreshToken: false } });
 
-const { data: ada } = await supabase.from("profiles").select("id").eq("username", u).maybeSingle();
+// Cari akun login admin lewat emailnya (bukan lewat profil): admin masuk dengan <username>@<ADMIN_EMAIL_DOMAIN>.
+let id;
+for (let page = 1; !id; page++) {
+  const { data, error } = await supabase.auth.admin.listUsers({ page, perPage: 1000 });
+  if (error) throw error;
+  id = data.users.find((x) => x.email?.toLowerCase() === email)?.id;
+  if (data.users.length < 1000) break;
+}
 
-let id = ada?.id;
+// Username sudah dipakai profil lain (mis. akun pasien yang role-nya diubah manual di Supabase)?
+const { data: lain } = await supabase.from("profiles").select("id, nama, role").eq("username", u).maybeSingle();
+if (lain && lain.id !== id) {
+  console.error(
+    `Username "${u}" sudah dipakai profil "${lain.nama}" (role ${lain.role}) yang bukan akun login admin.\n` +
+      "Kosongkan kolom username profil itu di Supabase (Table Editor → profiles), lalu jalankan perintah ini lagi.",
+  );
+  process.exit(1);
+}
+
 if (id) {
   const { error } = await supabase.auth.admin.updateUserById(id, { password: sandi });
   if (error) throw error;
