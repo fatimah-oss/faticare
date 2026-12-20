@@ -10,6 +10,24 @@ export type FormState = {
   fields?: Record<string, string>;
 };
 
+/**
+ * Pesan untuk kesalahan pemasangan (bukan kesalahan pasien), supaya penyebabnya langsung terlihat.
+ * Kesalahan aslinya juga dicatat ke log server (Vercel → Logs).
+ */
+function pesanPemasangan(langkah: string, e: { message?: string; code?: string } | null | undefined) {
+  console.error(`[daftar] ${langkah}:`, e);
+  const teks = `${e?.code ?? ""} ${e?.message ?? ""}`;
+  if (!process.env.SUPABASE_SECRET_KEY)
+    return "Server belum lengkap: SUPABASE_SECRET_KEY belum diisi di Environment Variables Vercel (lalu Redeploy).";
+  if (/invalid api key|unregistered api key|jwt|401|403/i.test(teks))
+    return "Server belum lengkap: SUPABASE_SECRET_KEY di Vercel salah. Salin ulang kunci secret (sb_secret_…) dari Supabase, lalu Redeploy.";
+  if (/42501|permission denied/i.test(teks))
+    return "Database belum diberi hak akses: jalankan supabase/migrations/0002_hak_akses.sql di Supabase → SQL Editor.";
+  if (/42P01|PGRST205|does not exist|schema cache/i.test(teks))
+    return "Database belum disiapkan: jalankan supabase/migrations/0001_skema.sql di Supabase → SQL Editor.";
+  return "Pendaftaran gagal. Coba lagi beberapa saat lagi.";
+}
+
 function baca(formData: FormData, key: string) {
   return String(formData.get(key) ?? "").trim();
 }
@@ -65,13 +83,15 @@ export async function daftar(_prev: FormState, formData: FormData): Promise<Form
   if (formData.has("konfirmasi_sandi") && sandi !== konfirmasi) return { error: "Konfirmasi kata sandi belum sama.", fields };
   if (demoAktif()) redirect("/dashboard");
 
+  if (!process.env.SUPABASE_SECRET_KEY) return { error: pesanPemasangan("kunci", null), fields };
   const admin = createAdminClient();
-  const { data: namaSama } = await admin
+  const { data: namaSama, error: gagalCek } = await admin
     .from("profiles")
     .select("id")
     .eq("role", "pasien")
     .ilike("nama", nama.replace(/[%_\\]/g, "\\$&"))
     .limit(1);
+  if (gagalCek) return { error: pesanPemasangan("cek nama", gagalCek), fields };
   if (namaSama?.length)
     return {
       error: "Nama ini sudah terdaftar. Gunakan nama lengkap yang berbeda atau silakan masuk.",
@@ -89,7 +109,7 @@ export async function daftar(_prev: FormState, formData: FormData): Promise<Form
     return {
       error: sudahAda
         ? "Nomor HP ini sudah terdaftar. Silakan masuk."
-        : "Pendaftaran gagal. Coba lagi beberapa saat lagi.",
+        : pesanPemasangan("buat akun", gagal),
       fields,
     };
   }
@@ -100,7 +120,7 @@ export async function daftar(_prev: FormState, formData: FormData): Promise<Form
   if (gagalProfil) {
     // Batalkan akun agar pasien bisa mencoba lagi dengan data yang sama.
     await admin.auth.admin.deleteUser(dibuat.user.id);
-    return { error: "Pendaftaran gagal. Coba lagi beberapa saat lagi.", fields };
+    return { error: pesanPemasangan("simpan profil", gagalProfil), fields };
   }
 
   const supabase = await createClient();

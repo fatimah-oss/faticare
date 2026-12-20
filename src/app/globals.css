@@ -83,3 +83,35 @@
     height: calc(100dvh / var(--skala, 1));
   }
 }
+
+/* Kerangka "shimmer" saat halaman dimuat (lihat src/components/memuat.tsx).
+   Kilau terang bergerak dari kiri ke kanan di atas warna dasar kotak. */
+@keyframes kilau {
+  100% {
+    transform: translateX(100%);
+  }
+}
+/* Di @layer components agar kelas warna Tailwind (bg-white, dst.) bisa menimpanya. */
+@layer components {
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-cream);
+  }
+  .shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.65), transparent);
+    animation: kilau 1.4s ease-in-out infinite;
+  }
+  .shimmer-gelap {
+    background-color: rgb(255 255 255 / 0.25);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shimmer::after {
+    animation: none;
+  }
+}

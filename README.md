@@ -27,7 +27,9 @@ saat `npm run dev`). Hapus baris itu setelah Supabase diatur.
 ## Menyiapkan Supabase
 
 1. Buat proyek baru di https://supabase.com (region Singapore paling dekat).
-2. Buka **SQL Editor**, tempel seluruh isi `supabase/migrations/0001_skema.sql`, lalu klik **Run**.
+2. Buka **SQL Editor**, lalu jalankan berurutan (tempel seluruh isinya, klik **Run**):
+   - `supabase/migrations/0001_skema.sql` (tabel, RLS, fungsi)
+   - `supabase/migrations/0002_hak_akses.sql` (hak akses tabel; tanpa ini daftar/masuk gagal dengan "permission denied")
 3. Salin `.env.example` menjadi `.env.local`, lalu isi:
    - `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` dari **Project Settings → API Keys**
    - `SUPABASE_SECRET_KEY` dari tempat yang sama (kunci rahasia, jangan dibagikan)

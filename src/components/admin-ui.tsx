@@ -75,7 +75,19 @@ export function AdminMemuat({ judul, sub }: { judul: string; sub?: string }) {
     <>
       <AdminJudul judul={judul} sub={sub} />
       <AdminIsi>
-        <div className="bg-white rounded-[22px] p-6 text-ink-2" role="status">Memuat data…</div>
+        <div className="flex flex-col gap-4" role="status" aria-busy="true" aria-label="Memuat data">
+          <div className="grid grid-cols-2 gap-4">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="shimmer h-[104px] rounded-[22px]" />
+            ))}
+          </div>
+          <div className="flex flex-col gap-3 rounded-[22px] bg-white p-6">
+            <div className="shimmer h-5 w-1/4 rounded-md" />
+            {[0, 1, 2, 3, 4].map((i) => (
+              <div key={i} className="shimmer h-10 rounded-xl" />
+            ))}
+          </div>
+        </div>
       </AdminIsi>
     </>
   );
