@@ -289,7 +289,7 @@ export function LatihanModul3({ navBawah, sidebar }: { navBawah: ReactNode; side
             ))}
           </div>
 
-          <div className="flex h-60 items-center justify-center rounded-[20px] bg-teal-soft">
+          <div className="flex h-60 items-center justify-center rounded-[20px] border border-line bg-white">
             <img src={d.img} alt={alt} width={228} height={216} className="h-full w-auto max-w-full object-contain p-2 mix-blend-multiply" />
           </div>
 
@@ -359,7 +359,7 @@ export function LatihanModul3({ navBawah, sidebar }: { navBawah: ReactNode; side
           </div>
 
           <div className="relative flex min-h-0 flex-1 items-stretch gap-5 xl:gap-6">
-            <div className="flex min-h-0 min-w-0 flex-1 items-center justify-center rounded-3xl bg-teal-soft p-[clamp(12px,2.4vh,24px)]">
+            <div className="flex min-h-0 min-w-0 flex-1 items-center justify-center rounded-3xl border border-line bg-white p-[clamp(12px,2.4vh,24px)]">
               <img src={d.img} alt={alt} width={380} height={360} className="h-full w-full max-w-[560px] object-contain mix-blend-multiply" />
             </div>
 
